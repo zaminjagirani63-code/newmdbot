@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𓆩 PROXZAMIN MD BOT 𓆪 | Emerald Cyber Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #040908;
+            --surface: rgba(10, 22, 19, 0.92);
+            --tile: rgba(16, 34, 29, 0.9);
+            --mint: #10b981;
+            --mint-bright: #6ee7b7;
+            --amber: #f59e0b;
+            --ink: #ecfdf5;
+            --muted: #94a3b8;
+            --line: rgba(16, 185, 129, 0.25);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; }
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+                var(--bg);
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+        .shell {
+            width: 100%;
+            max-width: 470px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.85), 0 0 40px rgba(16, 185, 129, 0.12);
+        }
+        .top-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--mint-bright);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            margin-bottom: 18px;
+        }
+        .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 10px var(--mint);
+        }
+        .dp-frame {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--mint-bright), var(--mint), var(--amber));
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.25);
+        }
+        .dp-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+        .brand {
+            font-family: 'Syne', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, var(--mint-bright), #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+        .num-box {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(110, 231, 183, 0.24);
+            background: #020605;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .num-box:focus {
+            border-color: var(--mint);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+        }
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(90deg, #059669, #10b981, #d97706);
+            color: #03110c;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+        .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .code-card {
+            display: none;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 16px;
+            background: #020605;
+            border: 1px dashed var(--mint-bright);
+        }
+        .code-text {
+            font-family: 'Syne', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: var(--mint-bright);
+            margin: 6px 0 10px;
+            user-select: all;
+        }
+        .copy-pill {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: var(--mint-bright);
+            padding: 6px 15px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sessions-card {
+            margin-top: 20px;
+            text-align: left;
+            background: rgba(2, 6, 5, 0.85);
+            border: 1px solid rgba(110, 231, 183, 0.14);
+            border-radius: 20px;
+            padding: 14px;
+        }
+        .sessions-hdr {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--mint-bright);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .dev-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--tile);
+            border: 1px solid rgba(110, 231, 183, 0.14);
+            padding: 9px 12px;
+            border-radius: 12px;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+        .out-btn {
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="top-pill"><span class="dot"></span> v13 VERIFIED ENGINE</div>
+        <div class="dp-frame">
+            <img src="/bot-dp" alt="PROXZAMIN MD BOT DP">
+        </div>
+        <div class="brand">𓆩 PROXZAMIN MD BOT 𓆪</div>
+        <div class="subtitle">Multi-Device Pairing & Channel Automation Studio</div>
+
+        <input type="text" id="phoneInput" class="num-box" placeholder="923001234567" />
+        <button id="pairBtn" class="action-btn" onclick="requestPair()">Generate Pair Code</button>
+
+        <div class="code-card" id="codeCard">
+            <div style="font-size:12px;color:#94a3b8;">WhatsApp → Linked Devices → Link with phone number</div>
+            <div class="code-text" id="codeText">---- ----</div>
+            <button class="copy-pill" onclick="copyCode()">Copy Pairing Code</button>
+        </div>
+
+        <div class="sessions-card">
+            <div class="sessions-hdr">
+                <span>Active Connected Devices</span>
+                <span id="devCount">0</span>
+            </div>
+            <div id="devList">
+                <div style="color:#64748b;font-size:12px;text-align:center;padding:6px;">No connected devices</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function requestPair() {
+            const num = document.getElementById('phoneInput').value.replace(/[^0-9]/g, '');
+            if (num.length < 10) return alert('Valid WhatsApp number daalein (e.g. 923001234567)');
+            const btn = document.getElementById('pairBtn');
+            btn.disabled = true;
+            btn.innerText = 'Generating...';
+            try {
+                const res = await fetch('/api/pair?number=' + encodeURIComponent(num));
+                const data = await res.json();
+                if (data.code) {
+                    document.getElementById('codeCard').style.display = 'block';
+                    document.getElementById('codeText').innerText = data.code;
+                } else {
+                    alert(data.error || 'Error generating code');
+                }
+            } catch {
+                alert('Network error');
+            }
+            btn.disabled = false;
+            btn.innerText = 'Generate Pair Code';
+            fetchDevices();
+        }
+
+        function copyCode() {
+            const t = document.getElementById('codeText').innerText.trim();
+            navigator.clipboard.writeText(t);
+        }
+
+        async function fetchDevices() {
+            try {
+                const res = await fetch('/api/sessions');
+                const items = await res.json();
+                document.getElementById('devCount').innerText = items.length;
+                const box = document.getElementById('devList');
+                if (!items.length) {
+                    box.innerHTML = '<div style="color:#64748b;font-size:12px;text-align:center;padding:6px;">No connected devices</div>';
+                    return;
+                }
+                box.innerHTML = items.map(d => `
+                    <div class="dev-row">
+                        <span>+${d.number}</span>
+                        <button class="out-btn" onclick="logoutDevice('${d.number}')">Logout</button>
+                    </div>
+                `).join('');
+            } catch {}
+        }
+
+        async function logoutDevice(num) {
+            await fetch('/api/logout?number=' + encodeURIComponent(num));
+            fetchDevices();
+        }
+
+        fetchDevices();
+        setInterval(fetchDevices, 3000);
+    </script>
+</body>
+</html>
